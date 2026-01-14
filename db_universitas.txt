@@ -1,0 +1,143 @@
+
+DELL@DESKTOP-43U0MVS c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 75
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database db_universitas;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use db_universitas;
+Database changed
+MariaDB [db_universitas]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| db_azzam           |
+| db_ecomerce        |
+| db_klinik          |
+| db_klontong        |
+| db_penjualan       |
+| db_saya            |
+| db_toko            |
+| db_universitas     |
+| information_schema |
+| lat1               |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| pts_ddpk           |
+| sikes_db           |
+| test               |
+| zamm               |
++--------------------+
+17 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> create table mahasiswa(
+    -> id int primary key auto_increment,
+    ->  nama_mahasiswa varchar(20),
+    -> tempat_lahir varchar(50),
+    -> alamat text,
+    -> jurusan varchar(50),
+    -> tahun_masuk varchar(5));
+Query OK, 0 rows affected (0.050 sec)
+
+MariaDB [db_universitas]> insert into mahasiswa
+    -> (nama_mahasiswa,tempat_lahir,alamat,jurusan,tahun_masuk)values
+    -> ('BABA','CIREBON','JABAR','KEDOKTERAN GIGI','2026'),
+    -> ('BIBI','SUKABUMI','JABAR','KEDOKTERAN GIGI','2026'),
+    -> ('BUBU','KAB BOGOR','JABAR','ILMU KOMUNIKASI','2026'),
+    -> ('BEBE','BOGOR','JABAR','ILMU KOMUNIKASI','2026'),
+    -> ('BOBO','BANDUNG','JABAR','SASTRA INGGRIS','2026');
+Query OK, 5 rows affected (0.009 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [db_universitas]> select * from mahasiswa;
++----+----------------+--------------+--------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat | jurusan         | tahun_masuk |
++----+----------------+--------------+--------+-----------------+-------------+
+|  1 | BABA           | CIREBON      | JABAR  | KEDOKTERAN GIGI | 2026        |
+|  2 | BIBI           | SUKABUMI     | JABAR  | KEDOKTERAN GIGI | 2026        |
+|  3 | BUBU           | KAB BOGOR    | JABAR  | ILMU KOMUNIKASI | 2026        |
+|  4 | BEBE           | BOGOR        | JABAR  | ILMU KOMUNIKASI | 2026        |
+|  5 | BOBO           | BANDUNG      | JABAR  | SASTRA INGGRIS  | 2026        |
++----+----------------+--------------+--------+-----------------+-------------+
+5 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> update mahasiswa
+    -> set tempat_lahir='solo',alamat='solo'
+    -> where id=4;
+Query OK, 1 row affected (0.047 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [db_universitas]> delete from mahasiswa where id=5;
+Query OK, 1 row affected (0.064 sec)
+
+MariaDB [db_universitas]> select * from mahasiswa;
++----+----------------+--------------+--------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat | jurusan         | tahun_masuk |
++----+----------------+--------------+--------+-----------------+-------------+
+|  1 | BABA           | CIREBON      | JABAR  | KEDOKTERAN GIGI | 2026        |
+|  2 | BIBI           | SUKABUMI     | JABAR  | KEDOKTERAN GIGI | 2026        |
+|  3 | BUBU           | KAB BOGOR    | JABAR  | ILMU KOMUNIKASI | 2026        |
+|  4 | BEBE           | solo         | solo   | ILMU KOMUNIKASI | 2026        |
++----+----------------+--------------+--------+-----------------+-------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select nama_mahasiswa, jurusan from mahasiswa;
++----------------+-----------------+
+| nama_mahasiswa | jurusan         |
++----------------+-----------------+
+| BABA           | KEDOKTERAN GIGI |
+| BIBI           | KEDOKTERAN GIGI |
+| BUBU           | ILMU KOMUNIKASI |
+| BEBE           | ILMU KOMUNIKASI |
++----------------+-----------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select distinct tempat_lahir from mahasiswa;
++--------------+
+| tempat_lahir |
++--------------+
+| CIREBON      |
+| SUKABUMI     |
+| KAB BOGOR    |
+| solo         |
++--------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select nama_mahasiswa, alamat, jurusan from mahasiswa order by alamat desc;
++----------------+--------+-----------------+
+| nama_mahasiswa | alamat | jurusan         |
++----------------+--------+-----------------+
+| BEBE           | solo   | ILMU KOMUNIKASI |
+| BABA           | JABAR  | KEDOKTERAN GIGI |
+| BIBI           | JABAR  | KEDOKTERAN GIGI |
+| BUBU           | JABAR  | ILMU KOMUNIKASI |
++----------------+--------+-----------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select * from mahasiswa order by nama_mahasiswa desc, alamat asc;
++----+----------------+--------------+--------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat | jurusan         | tahun_masuk |
++----+----------------+--------------+--------+-----------------+-------------+
+|  3 | BUBU           | KAB BOGOR    | JABAR  | ILMU KOMUNIKASI | 2026        |
+|  2 | BIBI           | SUKABUMI     | JABAR  | KEDOKTERAN GIGI | 2026        |
+|  4 | BEBE           | solo         | solo   | ILMU KOMUNIKASI | 2026        |
+|  1 | BABA           | CIREBON      | JABAR  | KEDOKTERAN GIGI | 2026        |
++----+----------------+--------------+--------+-----------------+-------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select * from mahasiswa where jurusan='ilmu komunikasi' order by nama_mahasiswa desc;
++----+----------------+--------------+--------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat | jurusan         | tahun_masuk |
++----+----------------+--------------+--------+-----------------+-------------+
+|  3 | BUBU           | KAB BOGOR    | JABAR  | ILMU KOMUNIKASI | 2026        |
+|  4 | BEBE           | solo         | solo   | ILMU KOMUNIKASI | 2026        |
++----+----------------+--------------+--------+-----------------+-------------+
+2 rows in set (0.001 sec)
